@@ -1,31 +1,36 @@
-/* --- Reseteo Global y Fuente --- */
+/* ================================================= */
+/* 1. ESTRUCTURA BASE Y RESET            */
+/* ================================================= */
+
+/* --- Reseteo Global --- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Asegura que padding y border no sumen al ancho */
 }
 
+/* --- Cuerpo Principal y Contenedor de la App --- */
 body {
     font-family: 'Lato', 'Arial', sans-serif;
-    background-color: #f0f2f5;
+    background-color: #f0f2f5; /* Fondo gris claro */
     color: #333;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    justify-content: center; /* Centrado horizontal */
+    align-items: flex-start; /* Alineado al inicio (arriba) */
     min-height: 100vh;
-    padding: 20px;
+    padding: 20px; /* Margen para pantallas pequeñas (responsividad) */
 }
 
 .app-container {
     width: 100%;
-    max-width: 400px;
+    max-width: 400px; /* Ancho máximo estándar de celular (responsivo) */
     background: #ffffff;
     border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra sutil de app */
     padding: 24px;
 }
 
-/* --- 1. Encabezado --- */
+/* --- Encabezado y Logo --- */
 .app-header {
     text-align: center;
     margin-bottom: 24px;
@@ -33,13 +38,42 @@ body {
     padding-bottom: 16px;
 }
 
-.app-header h1 {
-    font-size: 24px;
-    font-weight: 700;
-    color: #005A9C; /* Azul "UANL/FIME" */
+/* Reglas para el logo de imagen */
+.app-logo {
+    height: 50px; /* Altura estándar para logo en móvil */
+    width: auto;
+    display: block;
+    margin: 0 auto; /* Centrado */
 }
 
-/* --- 2. Tarjeta de Estado --- */
+/* ================================================= */
+/* 2. INDICADORES Y ESTADO DE FILTRO     */
+/* ================================================= */
+
+/* --- Tarjeta de Calidad del Aire (API) --- */
+.air-quality-status {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+#air-quality-display {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    color: white;
+    transition: background-color 0.5s ease;
+}
+
+/* CLASES DINÁMICAS (Colores según el nivel de contaminación) */
+.air-quality-status .buena { background-color: #2ecc71; }
+.air-quality-status .moderada { background-color: #f39c12; }
+.air-quality-status .mala { background-color: #e74c3c; }
+.air-quality-status .peligrosa { background-color: #8e44ad; }
+
+/* --- Tarjeta de Estado del Filtro (Círculo) --- */
 .status-card {
     text-align: center;
     margin-bottom: 24px;
@@ -48,7 +82,7 @@ body {
 .status-visual {
     width: 150px;
     height: 150px;
-    border-radius: 50%;
+    border-radius: 50%; /* Círculo */
     margin: 0 auto 16px;
     display: flex;
     justify-content: center;
@@ -71,7 +105,7 @@ body {
     transition: color 0.3s ease;
 }
 
-/* --- Clases de Estado (Demo) --- */
+/* Clases de Estado Dinámicas (Demo del Filtro) */
 .status-visual.optimo { background-color: #2ecc71; }
 .status-text.optimo { color: #2ecc71; }
 
@@ -81,7 +115,12 @@ body {
 .status-visual.peligro { background-color: #e74c3c; }
 .status-text.peligro { color: #e74c3c; }
 
-/* --- 3. Botones de Acción --- */
+
+/* ================================================= */
+/* 3. BOTONES Y JERARQUÍA                */
+/* ================================================= */
+
+/* --- Estilo Base de Botones --- */
 .action-buttons {
     display: flex;
     flex-direction: column;
@@ -102,34 +141,68 @@ body {
 }
 
 .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.98); /* Efecto de click */
 }
 
-.btn-primary {
-    background-color: #005A9C;
+/* --- CLASES DE COLOR --- */
+
+.btn-primary { /* Azul Oscuro: Registro/Acción Primaria */
+    background-color: #005A9C; 
     color: white;
 }
 .btn-primary:hover { background-color: #004a80; }
 
-.btn-info {
+.btn-info { /* Turquesa: Hábitos/Información Secundaria */
     background-color: #17a2b8;
     color: white;
 }
 .btn-info:hover { background-color: #138496; }
 
-.btn-warning {
+.btn-warning { /* Naranja: Calculadora/Herramienta Clave */
     background-color: #f39c12;
     color: white;
 }
 .btn-warning:hover { background-color: #e67e22; }
 
-.btn-secondary {
-    background-color: #e9ecef;
-    color: #333;
+/* Nuevo Color: Gris Oscuro (Recursos de Ingeniería) */
+.btn-dark-secondary { 
+    background-color: #6c757d; 
+    color: white;
 }
-.btn-secondary:hover { background-color: #dcdfe3; }
+.btn-dark-secondary:hover { background-color: #5a6268; }
 
-/* --- 4. Controles de Demo --- */
+/* Botón de Video (Recurso de Metodología, usando un turquesa diferenciado) */
+.btn-info-dark {
+    background-color: #17a2b8;
+    color: white;
+    margin-top: 15px; /* Separación visual para el video */
+}
+.btn-info-dark:hover {
+    background-color: #138496;
+}
+
+/* --- Leyenda de Fuente de Datos --- */
+.data-source-legend {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+.data-source-legend p {
+    margin: 0;
+}
+
+
+/* ================================================= */
+/* 4. CONTROLES Y MODALES            */
+/* ================================================= */
+
+/* --- Controles de Demo --- */
 .demo-controls {
     margin-top: 20px;
     border-top: 1px dashed #ccc;
@@ -148,9 +221,9 @@ body {
     cursor: pointer;
 }
 
-/* --- 5. Estilos Generales de Modal --- */
+/* --- Estilos Generales de Modal --- */
 .hidden {
-    display: none !important;
+    display: none !important; /* Esconde la ventana */
 }
 
 .modal-overlay {
@@ -163,7 +236,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 100;
+    z-index: 100; /* Asegura que esté encima de todo */
     padding: 20px;
 }
 
@@ -257,6 +330,7 @@ body {
     background-size: 10px;
 }
 
+/* Quita flechas de inputs numéricos */
 .calculator-form input::-webkit-outer-spin-button,
 .calculator-form input::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -280,4 +354,38 @@ body {
 .calculator-result p {
     font-size: 16px;
     font-weight: 700;
+}
+
+/* Pie de Página (Footer) de la Calculadora */
+.calculator-footer {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    font-size: 10px;
+    color: #555;
+    line-height: 1.3;
+}
+
+
+/* --- Estilos Específicos Modal Diseño y Flujo --- */
+.design-details {
+    text-align: left;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.design-details h4 {
+    color: #005A9C;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.design-details p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
 }

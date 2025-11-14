@@ -5,6 +5,10 @@ const textoEstado = document.querySelector('.status-text');
 const btnRegistrar = document.getElementById('btn-register-change');
 
 function setEstado(estado) {
+    // Es posible que los elementos no existan si esta función se llama demasiado pronto, 
+    // por eso la movemos al DOMContentLoaded.
+    if (!circulo || !textoEstado || !mensaje) return; 
+
     circulo.classList.remove('optimo', 'alerta', 'peligro');
     textoEstado.classList.remove('optimo', 'alerta', 'peligro');
 
@@ -30,10 +34,6 @@ btnRegistrar.addEventListener('click', () => {
     alert('¡Filtro nuevo registrado! (Simulación)');
     setEstado('optimo');
 });
-
-window.onload = () => {
-    setEstado('optimo');
-};
 
 // --- LÓGICA DE LA MODAL DE HÁBITOS (Modal 1) ---
 const modalHabits = document.getElementById('modal-habits');
@@ -110,5 +110,93 @@ btnCalculate.addEventListener('click', () => {
 modalCalc.addEventListener('click', (event) => {
     if (event.target === modalCalc) {
         closeModalCalc();
+    }
+});
+
+// --- LÓGICA DE INTEGRACIÓN DE API (Calidad del Aire) ---
+
+// ** TU TOKEN DE API WAQI **
+const WAQI_TOKEN = "06b85b997fefb00481769fc568e61657d54e7c64"; 
+
+// URL para obtener datos de la estación de San Pedro Garza García (Monterrey)
+const WAQI_URL = `https://api.waqi.info/feed/san-pedro-garza-garcia/?token=${WAQI_TOKEN}`;
+
+
+async function fetchAirQuality() {
+    const displayElement = document.getElementById('air-quality-display');
+    if (!displayElement) return;
+
+    try {
+        const response = await fetch(WAQI_URL);
+        if (!response.ok) {
+            throw new Error(`Error HTTP! Estado: ${response.status}`);
+        }
+        const data = await response.json();
+
+        if (data.status === 'ok') {
+            
+            const pm25Value = data.data.iaqi.pm25 ? data.data.iaqi.pm25.v : data.data.aqi; 
+            const stationName = data.data.city.name.replace(" (San Pedro Garza García)", "");
+
+            let statusClass = '';
+            let statusText = '';
+            
+            if (pm25Value <= 50) {
+                statusClass = 'buena';
+                statusText = 'Buena';
+            } else if (pm25Value <= 100) {
+                statusClass = 'moderada';
+                statusText = 'Moderada';
+            } else if (pm25Value <= 150) {
+                statusClass = 'mala';
+                statusText = 'Mala';
+            } else if (pm25Value <= 200) {
+                statusClass = 'peligrosa';
+                statusText = 'Peligrosa';
+            } else {
+                statusClass = 'peligrosa'; 
+                statusText = 'Extremadamente Peligrosa';
+            }
+
+            // Actualizar la interfaz con los datos
+            displayElement.classList.remove('buena', 'moderada', 'mala', 'peligrosa');
+            displayElement.classList.add(statusClass);
+            displayElement.innerHTML = `Aire Exterior (${stationName}): <strong>${pm25Value} PM2.5 (${statusText})</strong>`;
+
+        } else {
+            displayElement.innerHTML = 'Error de API (Estación no encontrada).';
+            displayElement.classList.add('mala'); 
+        }
+
+    } catch (error) {
+        console.error("Error al obtener calidad del aire:", error);
+        displayElement.innerHTML = 'Error de conexión (Verifica la red).';
+        displayElement.classList.add('mala');
+    }
+}
+
+// ** FIX: USAR DOMContentLoaded en lugar de window.onload **
+document.addEventListener('DOMContentLoaded', (event) => {
+    // 1. Inicializa el estado del filtro (¡El fix!)
+    setEstado('optimo'); 
+    
+    // 2. Carga los datos de la API (esta función es asíncrona)
+    fetchAirQuality(); 
+});
+
+// --- LÓGICA DE LA MODAL DE DISEÑO (Modal 3) ---
+const modalDesign = document.getElementById('modal-design');
+const btnOpenDesign = document.getElementById('btn-open-design');
+const btnCloseDesign = document.getElementById('btn-close-design');
+
+function openModalDesign() { modalDesign.classList.remove('hidden'); }
+function closeModalDesign() { modalDesign.classList.add('hidden'); }
+
+btnOpenDesign.addEventListener('click', openModalDesign);
+btnCloseDesign.addEventListener('click', closeModalDesign);
+
+modalDesign.addEventListener('click', (event) => {
+    if (event.target === modalDesign) {
+        closeModalDesign();
     }
 });
